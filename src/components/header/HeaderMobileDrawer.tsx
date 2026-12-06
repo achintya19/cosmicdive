@@ -61,8 +61,8 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
           href={ROUTES.explore}
           className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
             activePage === 'explore'
-              ? 'border-emerald-400/60 bg-emerald-500/10 text-emerald-300'
-              : 'border-white/10 bg-white/[0.03] text-white'
+              ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
+              : 'border-white/10 bg-white/[0.03] text-sky-300'
           }`}
         >
           <span>Explore Hub</span>
@@ -72,7 +72,7 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
         <div
           className={`rounded-lg border transition-colors ${
             activePage === 'missions'
-              ? 'border-emerald-400/60 bg-emerald-500/10'
+              ? 'border-sky-300/60 bg-sky-500/15'
               : 'border-white/10 bg-white/[0.03]'
           }`}
         >
@@ -81,7 +81,7 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
             aria-expanded={missionsExpanded}
             onClick={() => setMissionsExpanded((prev) => !prev)}
             className={`w-full flex items-center justify-between py-2.5 px-3 text-sm font-medium cursor-pointer ${
-              activePage === 'missions' ? 'text-emerald-300' : 'text-white'
+              activePage === 'missions' ? 'text-sky-200' : 'text-sky-300'
             }`}
           >
             <span>Space Missions</span>
@@ -163,8 +163,8 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
           href={ROUTES.solarSystem3D}
           className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
             activePage === 'solar-system-3d'
-              ? 'border-emerald-400/60 bg-emerald-500/10 text-emerald-300'
-              : 'border-white/10 bg-white/[0.03] text-white'
+              ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
+              : 'border-white/10 bg-white/[0.03] text-sky-300'
           }`}
         >
           <span>3D Solar System</span>
@@ -175,12 +175,12 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
           href={ROUTES.universeOrigin}
           className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
             activePage === 'universe-origin'
-              ? 'border-emerald-400/60 bg-emerald-500/10 text-emerald-300'
-              : 'border-white/10 bg-white/[0.03] text-white'
+              ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
+              : 'border-white/10 bg-white/[0.03] text-sky-300'
           }`}
         >
           <span className="inline-flex items-center gap-2">
-            <UniverseOriginIcon className="w-4 h-4 text-emerald-300 shrink-0" />
+            <UniverseOriginIcon className="w-4 h-4 text-sky-300 shrink-0" />
             <span>Origin of the Universe &amp; Theories</span>
           </span>
           <ArrowRight className="w-4 h-4 shrink-0" />
@@ -190,8 +190,8 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
           href={ROUTES.celestialBodies}
           className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
             activePage === 'celestial-bodies'
-              ? 'border-sky-300/60 bg-sky-500/10 text-sky-300'
-              : 'border-sky-300/20 bg-sky-500/[0.05] text-sky-100'
+              ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
+              : 'border-sky-300/20 bg-sky-500/[0.05] text-sky-300'
           }`}
         >
           <span>Celestial Bodies Field Guide</span>
@@ -202,8 +202,8 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
           href={ROUTES.spaceClub}
           className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
             activePage === 'space-club'
-              ? 'border-amber-300/70 bg-amber-400/15 text-amber-200'
-              : 'border-amber-300/25 bg-amber-400/[0.06] text-amber-100'
+              ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
+              : 'border-white/10 bg-white/[0.03] text-sky-300'
           }`}
         >
           <span>Junior Space Club (Kids &amp; School)</span>
@@ -214,8 +214,8 @@ export function HeaderMobileDrawer({ activePage }: HeaderMobileDrawerProps) {
           href={ROUTES.timeline}
           className={`w-full flex items-center justify-between py-2.5 px-3 rounded-lg text-sm font-medium border transition-colors ${
             activePage === 'chronicle'
-              ? 'border-emerald-400/60 bg-emerald-500/10 text-emerald-300'
-              : 'border-white/10 bg-white/[0.03] text-white'
+              ? 'border-sky-300/60 bg-sky-500/15 text-sky-200'
+              : 'border-white/10 bg-white/[0.03] text-sky-300'
           }`}
         >
           <span>Space Timeline</span>

@@ -132,14 +132,14 @@ export function Header({ activePage, activeCategory, onOpenSchedule }: HeaderPro
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'explore' ? 'page' : undefined}
             className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'explore' ? 'text-white' : 'text-slate-300 hover:text-white'
+              activePage === 'explore' ? 'text-sky-200' : 'text-sky-300 hover:text-sky-200'
             }`}
           >
             <span>Explore</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'explore' ? 'bg-emerald-400 opacity-100' : 'opacity-0'
+                activePage === 'explore' ? 'bg-sky-300 opacity-100' : 'opacity-0'
               }`}
             />
           </a>
@@ -153,25 +153,25 @@ export function Header({ activePage, activeCategory, onOpenSchedule }: HeaderPro
               aria-expanded={missionsMenuOpen}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === 'missions' ? null : 'missions'))}
-              className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
+              className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-sky-100 ${
                 activePage === 'missions' || missionsMenuOpen
-                  ? 'text-white'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'text-sky-200'
+                  : 'text-sky-300 hover:text-sky-200'
               }`}
             >
               <span>Missions</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
-                  missionsMenuOpen ? 'rotate-180 text-emerald-400' : ''
+                className={`w-3.5 h-3.5 text-sky-300/80 transition-transform duration-150 ${
+                  missionsMenuOpen ? 'rotate-180 text-sky-200' : ''
                 }`}
               />
               <span
                 aria-hidden="true"
                 className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
                   activePage === 'missions'
-                    ? 'bg-emerald-400 opacity-100'
+                    ? 'bg-sky-300 opacity-100'
                     : missionsMenuOpen
-                      ? 'bg-white/50 opacity-100'
+                      ? 'bg-sky-300/60 opacity-100'
                       : 'opacity-0'
                 }`}
               />
@@ -187,25 +187,25 @@ export function Header({ activePage, activeCategory, onOpenSchedule }: HeaderPro
               aria-expanded={topicsMenuOpen}
               aria-haspopup="menu"
               onClick={() => setOpenMenu((prev) => (prev === 'topics' ? null : 'topics'))}
-              className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-white ${
+              className={`relative h-full inline-flex items-center gap-1.5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:text-sky-100 ${
                 isTopicsActive || topicsMenuOpen
-                  ? 'text-white'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'text-sky-200'
+                  : 'text-sky-300 hover:text-sky-200'
               }`}
             >
               <span>Topics</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-150 ${
-                  topicsMenuOpen ? 'rotate-180 text-emerald-400' : ''
+                className={`w-3.5 h-3.5 text-sky-300/80 transition-transform duration-150 ${
+                  topicsMenuOpen ? 'rotate-180 text-sky-200' : ''
                 }`}
               />
               <span
                 aria-hidden="true"
                 className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
                   isTopicsActive
-                    ? 'bg-emerald-400 opacity-100'
+                    ? 'bg-sky-300 opacity-100'
                     : topicsMenuOpen
-                      ? 'bg-white/50 opacity-100'
+                      ? 'bg-sky-300/60 opacity-100'
                       : 'opacity-0'
                 }`}
               />
@@ -217,14 +217,14 @@ export function Header({ activePage, activeCategory, onOpenSchedule }: HeaderPro
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'solar-system-3d' ? 'page' : undefined}
             className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'solar-system-3d' ? 'text-white' : 'text-slate-300 hover:text-white'
+              activePage === 'solar-system-3d' ? 'text-sky-200' : 'text-sky-300 hover:text-sky-200'
             }`}
           >
             <span>3D Solar</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'solar-system-3d' ? 'bg-emerald-400 opacity-100' : 'opacity-0'
+                activePage === 'solar-system-3d' ? 'bg-sky-300 opacity-100' : 'opacity-0'
               }`}
             />
           </a>
@@ -234,16 +234,14 @@ export function Header({ activePage, activeCategory, onOpenSchedule }: HeaderPro
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'space-club' ? 'page' : undefined}
             className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'space-club'
-                ? 'text-amber-300'
-                : 'text-amber-200/90 hover:text-amber-200'
+              activePage === 'space-club' ? 'text-sky-200' : 'text-sky-300 hover:text-sky-200'
             }`}
           >
             <span>Space Club</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'space-club' ? 'bg-amber-300 opacity-100' : 'opacity-0'
+                activePage === 'space-club' ? 'bg-sky-300 opacity-100' : 'opacity-0'
               }`}
             />
           </a>
@@ -253,14 +251,14 @@ export function Header({ activePage, activeCategory, onOpenSchedule }: HeaderPro
             onMouseEnter={closeDesktopMenus}
             aria-current={activePage === 'chronicle' ? 'page' : undefined}
             className={`relative h-full inline-flex items-center text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
-              activePage === 'chronicle' ? 'text-white' : 'text-slate-300 hover:text-white'
+              activePage === 'chronicle' ? 'text-sky-200' : 'text-sky-300 hover:text-sky-200'
             }`}
           >
             <span>Timeline</span>
             <span
               aria-hidden="true"
               className={`absolute left-0 right-0 bottom-0 h-[2px] transition-opacity ${
-                activePage === 'chronicle' ? 'bg-emerald-400 opacity-100' : 'opacity-0'
+                activePage === 'chronicle' ? 'bg-sky-300 opacity-100' : 'opacity-0'
               }`}
             />
           </a>
