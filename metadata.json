@@ -1,0 +1,6 @@
+{
+  "name": "Meridian Space",
+  "description": "An editorial space exploration and astronomy portal featuring missions, planetary science, deep universe research, space observatories, human spaceflight, and a high-resolution animated space background.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

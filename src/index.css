@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-editorial: "Bellefair", "Fraunces", Georgia, serif;
+  --font-condensed: "Barlow Condensed", "DM Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Plus Jakarta Sans", "DM Sans", system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --surface-void: #05070d;
+    --surface-track: #06080f;
+    --text-primary: #f1f5f9;
+    --scrollbar-thumb: #1e293b;
+    --scrollbar-thumb-hover: #334155;
+    --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-crisp: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --reveal-duration: 540ms;
+    --reveal-distance: 18px;
+    --card-hover-lift: -3px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    overscroll-behavior-y: none;
+    overflow-x: clip;
+    background-color: var(--surface-void);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+  }
+
+  body {
+    overflow-x: clip;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Natural academic tabular numerals for scientific metrics, dates, and student readability */
+  .font-mono,
+  .tabular-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    letter-spacing: -0.005em;
+  }
+
+  /* Optical compensation for light body prose on dark obsidian surfaces */
+  p {
+    letter-spacing: 0.008em;
+  }
+
+  /* Clean dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--surface-track);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+}
+
+@layer components {
+  /* Crisp, GPU-composited hover & active elevation for interactive cards */
+  .card-interactive {
+    position: relative;
+    transition:
+      transform 240ms var(--ease-out-expo),
+      border-color 200ms var(--ease-crisp),
+      background-color 200ms var(--ease-crisp),
+      box-shadow 260ms var(--ease-out-expo);
+    will-change: transform;
+  }
+
+  .card-interactive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.09) 0%,
+      rgba(255, 255, 255, 0.01) 28%,
+      transparent 55%
+    );
+    opacity: 0;
+    transition: opacity 220ms var(--ease-crisp);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card-interactive:hover {
+      transform: translateY(var(--card-hover-lift));
+      box-shadow:
+        0 14px 32px -14px rgba(2, 6, 23, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+    }
+
+    .card-interactive:hover::before {
+      opacity: 1;
+    }
+  }
+
+  .card-interactive:active {
+    transform: translateY(0px) scale(0.992);
+    transition-duration: 110ms;
+  }
+
+  /* Modular GPU scroll-reveal transitions (configured via CSS custom properties) */
+  .reveal-base {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-y, var(--reveal-distance)), 0);
+    transition:
+      opacity var(--reveal-duration) var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform var(--reveal-duration) var(--ease-out-expo) var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .reveal-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-base,
+  .reveal-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .card-interactive,
+  .card-interactive::before {
+    transition: border-color 140ms ease, background-color 140ms ease !important;
+    transform: none !important;
+  }
+}
