@@ -7,6 +7,7 @@ import {
   type SpaceTopic,
 } from './data/spaceData';
 import { resolveCurrentRoute, type ResolvedRoute } from './lib/routes';
+import { trackEvent, trackPageView } from './lib/analytics';
 import { SpaceCanvas, type AnimationSpeedMode } from './components/SpaceCanvas';
 import { Header, type ActivePage } from './components/Header';
 import { Footer } from './components/Footer';
@@ -124,8 +125,20 @@ export default function App() {
     return SPACE_TOPICS.find((t) => t.id === route.topicId) ?? null;
   }, [route]);
 
+  const handleOpenSchedule = () => {
+    setScheduleOpen(true);
+    trackEvent('open_launch_schedule', { source_page: route.kind });
+  };
+
+  const handleInspectPlate = (plate: GalleryPlate) => {
+    setActivePlate(plate);
+    trackEvent('inspect_gallery_plate', { plate_id: plate.id, plate_title: plate.title });
+  };
+
   useEffect(() => {
-    document.title = resolveDocumentTitle(route, currentTopic);
+    const title = resolveDocumentTitle(route, currentTopic);
+    document.title = title;
+    trackPageView(`${window.location.pathname}${window.location.search}`, title);
   }, [route, currentTopic]);
 
   const isStandaloneViewport = route.kind === 'home' || route.kind === 'solar-system-3d';
@@ -136,7 +149,7 @@ export default function App() {
       case 'home':
         return <SpaceHomeHero />;
       case 'timeline':
-        return <HumanSpaceChroniclePage onOpenSchedule={() => setScheduleOpen(true)} />;
+        return <HumanSpaceChroniclePage onOpenSchedule={handleOpenSchedule} />;
       case 'sky-tonight':
         return <SkyTonightPage />;
       case 'star-map':
@@ -158,22 +171,22 @@ export default function App() {
       case 'universe-origin':
         return <UniverseOriginPage />;
       case 'celestial-bodies':
-        return <CelestialBodiesPage onInspectPlate={setActivePlate} />;
+        return <CelestialBodiesPage onInspectPlate={handleInspectPlate} />;
       case 'category':
         return route.categoryId === 'missions' ? (
           <MissionsCatalog variant="page" />
         ) : (
-          <CategoryPage categoryId={route.categoryId} onInspectPlate={setActivePlate} />
+          <CategoryPage categoryId={route.categoryId} onInspectPlate={handleInspectPlate} />
         );
       case 'topic':
         return currentTopic ? (
-          <TopicDetailPage topic={currentTopic} onInspectPlate={setActivePlate} />
+          <TopicDetailPage topic={currentTopic} onInspectPlate={handleInspectPlate} />
         ) : (
           <ExplorePage
             activeLabTab={activeLabTab}
             onSelectLabTab={setActiveLabTab}
-            onOpenSchedule={() => setScheduleOpen(true)}
-            onInspectPlate={setActivePlate}
+            onOpenSchedule={handleOpenSchedule}
+            onInspectPlate={handleInspectPlate}
           />
         );
       case 'explore':
@@ -182,8 +195,8 @@ export default function App() {
           <ExplorePage
             activeLabTab={activeLabTab}
             onSelectLabTab={setActiveLabTab}
-            onOpenSchedule={() => setScheduleOpen(true)}
-            onInspectPlate={setActivePlate}
+            onOpenSchedule={handleOpenSchedule}
+            onInspectPlate={handleInspectPlate}
           />
         );
     }
@@ -204,7 +217,7 @@ export default function App() {
         <Header
           activePage={activePage}
           activeCategory={activeCategory}
-          onOpenSchedule={() => setScheduleOpen(true)}
+          onOpenSchedule={handleOpenSchedule}
         />
 
         <main

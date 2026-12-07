@@ -48,9 +48,12 @@ function discoverMpaInputs(rootDir: string): Record<string, string> {
   return inputs;
 }
 
-export default defineConfig(() => {
+export default defineConfig(({command}) => {
   return {
     appType: 'mpa' as const,
+    optimizeDeps: {
+      entries: ['index.html'],
+    },
     plugins: [
       react(),
       tailwindcss(),
@@ -75,7 +78,7 @@ export default defineConfig(() => {
     ],
     build: {
       rollupOptions: {
-        input: discoverMpaInputs(__dirname),
+        input: command === 'build' ? discoverMpaInputs(__dirname) : undefined,
       },
     },
     resolve: {
@@ -84,6 +87,8 @@ export default defineConfig(() => {
       },
     },
     server: {
+      host: '0.0.0.0',
+      port: 3000,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
