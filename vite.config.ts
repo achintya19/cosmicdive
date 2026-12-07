@@ -72,15 +72,19 @@ export default defineConfig(({command, mode}) => {
     plugins: [
       react(),
       tailwindcss(),
-      // Injects the official Google tag (gtag.js) directly into <head> of every
-      // MPA HTML page when VITE_GA_MEASUREMENT_ID is set so Google Tag verification
-      // and static scanners detect it immediately on first byte.
+      // Supports overriding the embedded Google tag (G-PDGCYSLZ31) via VITE_GA_MEASUREMENT_ID
+      // without ever injecting duplicate gtag.js scripts.
       {
         name: 'inject-google-tag',
         transformIndexHtml(html: string) {
-          if (!gaMeasurementId) {
+          const hasEmbeddedTag = html.includes('googletagmanager.com/gtag/js');
+          if (hasEmbeddedTag) {
+            if (gaMeasurementId && gaMeasurementId !== 'G-PDGCYSLZ31') {
+              return html.replace(/G-PDGCYSLZ31/g, gaMeasurementId);
+            }
             return html;
           }
+          const activeId = gaMeasurementId ?? 'G-PDGCYSLZ31';
           return {
             html,
             tags: [
@@ -88,7 +92,7 @@ export default defineConfig(({command, mode}) => {
                 tag: 'script',
                 attrs: {
                   async: true,
-                  src: `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`,
+                  src: `https://www.googletagmanager.com/gtag/js?id=${activeId}`,
                 },
                 injectTo: 'head-prepend',
               },
@@ -98,7 +102,7 @@ export default defineConfig(({command, mode}) => {
                   'window.dataLayer = window.dataLayer || [];',
                   'function gtag(){dataLayer.push(arguments);}',
                   "gtag('js', new Date());",
-                  `gtag('config', '${gaMeasurementId}');`,
+                  `gtag('config', '${activeId}');`,
                 ].join('\n'),
                 injectTo: 'head-prepend',
               },

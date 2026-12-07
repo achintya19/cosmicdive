@@ -8,9 +8,9 @@ const rootDir = path.resolve(__dirname, '..');
 const CATEGORIES = [
   {
     id: 'missions',
-    label: 'Missions',
+    label: 'Space Missions & Launches',
     description:
-      'Explore Apollo, Artemis, Voyager Interstellar, Parker Solar Probe, Mars Sample Return, and Europa Clipper missions.',
+      'Explore Indian (ISRO) missions—Chandrayaan 1–4, Mangalyaan, Gaganyaan, Aditya-L1—and international space launches across the Moon, Mars, Earth orbit, and deep space.',
   },
   {
     id: 'solar-system',
@@ -91,6 +91,15 @@ function buildHtml({ title, description, rootAttrs }) {
   return `<!doctype html>
 <html lang="en">
   <head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PDGCYSLZ31"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-PDGCYSLZ31');
+    </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${safeTitle}</title>

@@ -11,20 +11,22 @@ declare global {
   }
 }
 
+const DEFAULT_GA_MEASUREMENT_ID = 'G-PDGCYSLZ31';
 const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{4,}$/i;
 const PLACEHOLDER_IDS = new Set(['G-XXXXXXXXXX', 'G-YOUR_ID_HERE']);
 
 let initializedMeasurementId: string | null = null;
 let staticTagDetected = false;
 
-function resolveMeasurementId(): string | null {
+function resolveMeasurementId(): string {
   const raw = import.meta.env.VITE_GA_MEASUREMENT_ID;
-  if (typeof raw !== 'string') return null;
-  const trimmed = raw.trim().toUpperCase();
-  if (!GA_MEASUREMENT_ID_PATTERN.test(trimmed) || PLACEHOLDER_IDS.has(trimmed)) {
-    return null;
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim().toUpperCase();
+    if (GA_MEASUREMENT_ID_PATTERN.test(trimmed) && !PLACEHOLDER_IDS.has(trimmed)) {
+      return trimmed;
+    }
   }
-  return trimmed;
+  return DEFAULT_GA_MEASUREMENT_ID;
 }
 
 /**
