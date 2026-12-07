@@ -15,6 +15,7 @@ const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{4,}$/i;
 const PLACEHOLDER_IDS = new Set(['G-XXXXXXXXXX', 'G-YOUR_ID_HERE']);
 
 let initializedMeasurementId: string | null = null;
+let staticTagDetected = false;
 
 function resolveMeasurementId(): string | null {
   const raw = import.meta.env.VITE_GA_MEASUREMENT_ID;
@@ -27,14 +28,23 @@ function resolveMeasurementId(): string | null {
 }
 
 /**
- * Loads Google Tag (gtag.js) once per page load when a valid GA4 Measurement ID is configured.
- * Safe no-op when VITE_GA_MEASUREMENT_ID is not yet set.
+ * Ensures Google Tag (gtag.js) is active when a valid GA4 Measurement ID is configured.
+ * If the static <head> tag was already injected at build time, reuses it without duplicating.
  */
 export function initGoogleAnalytics(): boolean {
   if (typeof window === 'undefined' || typeof document === 'undefined') return false;
   if (initializedMeasurementId) return true;
 
   const measurementId = resolveMeasurementId();
+
+  // Reuse static <head> Google tag injected by Vite during build/dev
+  const existingTag = document.querySelector('script[src*="googletagmanager.com/gtag/js"]');
+  if (existingTag && typeof window.gtag === 'function') {
+    staticTagDetected = true;
+    initializedMeasurementId = measurementId ?? 'static';
+    return true;
+  }
+
   if (!measurementId) return false;
 
   window.dataLayer = window.dataLayer ?? [];
@@ -64,9 +74,11 @@ export function initGoogleAnalytics(): boolean {
 }
 
 /**
- * Records a GA4 page_view event with the finalized document title and full path.
+ * Records a GA4 page_view event when running without the static <head> tag.
+ * Skips when the static <head> gtag('config') snippet already recorded the initial page view.
  */
 export function trackPageView(pagePath: string, pageTitle: string): void {
+  if (staticTagDetected) return;
   if (!initializedMeasurementId || typeof window === 'undefined' || !window.gtag) return;
   window.gtag('event', 'page_view', {
     page_title: pageTitle,

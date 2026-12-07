@@ -2,7 +2,20 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
-import {defineConfig} from 'vite';
+import {defineConfig, loadEnv} from 'vite';
+
+const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{4,}$/i;
+const GA_PLACEHOLDER_IDS = new Set(['G-XXXXXXXXXX', 'G-YOUR_ID_HERE']);
+
+function resolveGaMeasurementId(mode: string, rootDir: string): string | null {
+  const env = loadEnv(mode, rootDir, '');
+  const raw = env.VITE_GA_MEASUREMENT_ID || process.env.VITE_GA_MEASUREMENT_ID || '';
+  const trimmed = raw.trim().toUpperCase();
+  if (!GA_MEASUREMENT_ID_PATTERN.test(trimmed) || GA_PLACEHOLDER_IDS.has(trimmed)) {
+    return null;
+  }
+  return trimmed;
+}
 
 function discoverMpaInputs(rootDir: string): Record<string, string> {
   const inputs: Record<string, string> = {
@@ -48,7 +61,9 @@ function discoverMpaInputs(rootDir: string): Record<string, string> {
   return inputs;
 }
 
-export default defineConfig(({command}) => {
+export default defineConfig(({command, mode}) => {
+  const gaMeasurementId = resolveGaMeasurementId(mode, __dirname);
+
   return {
     appType: 'mpa' as const,
     optimizeDeps: {
@@ -57,6 +72,40 @@ export default defineConfig(({command}) => {
     plugins: [
       react(),
       tailwindcss(),
+      // Injects the official Google tag (gtag.js) directly into <head> of every
+      // MPA HTML page when VITE_GA_MEASUREMENT_ID is set so Google Tag verification
+      // and static scanners detect it immediately on first byte.
+      {
+        name: 'inject-google-tag',
+        transformIndexHtml(html: string) {
+          if (!gaMeasurementId) {
+            return html;
+          }
+          return {
+            html,
+            tags: [
+              {
+                tag: 'script',
+                attrs: {
+                  async: true,
+                  src: `https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`,
+                },
+                injectTo: 'head-prepend',
+              },
+              {
+                tag: 'script',
+                children: [
+                  'window.dataLayer = window.dataLayer || [];',
+                  'function gtag(){dataLayer.push(arguments);}',
+                  "gtag('js', new Date());",
+                  `gtag('config', '${gaMeasurementId}');`,
+                ].join('\n'),
+                injectTo: 'head-prepend',
+              },
+            ],
+          };
+        },
+      },
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
