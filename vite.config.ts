@@ -3,6 +3,11 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig, loadEnv} from 'vite';
+import {
+  buildSitemapXml,
+  discoverPageEntries,
+  writeSitemap,
+} from './scripts/generate-sitemap.mjs';
 
 const GA_MEASUREMENT_ID_PATTERN = /^G-[A-Z0-9]{4,}$/i;
 const GA_PLACEHOLDER_IDS = new Set(['G-XXXXXXXXXX', 'G-YOUR_ID_HERE']);
@@ -18,46 +23,14 @@ function resolveGaMeasurementId(mode: string, rootDir: string): string | null {
 }
 
 function discoverMpaInputs(rootDir: string): Record<string, string> {
-  const inputs: Record<string, string> = {
-    main: path.resolve(rootDir, 'index.html'),
-  };
-
-  const topLevelPages = [
-    'explore',
-    'sky-tonight',
-    'star-map',
-    'iss-live',
-    'moon-phase',
-    'solar-system-3d',
-    'space-club',
-    'universe-origin',
-    'celestial-bodies',
-    'missions',
-    'solar-system',
-    'deep-universe',
-    'observatories',
-    'human-spaceflight',
-    'timeline',
-  ];
-
-  for (const slug of topLevelPages) {
-    const file = path.resolve(rootDir, slug, 'index.html');
-    if (fs.existsSync(file)) {
-      inputs[slug] = file;
-    }
+  const inputs: Record<string, string> = {};
+  for (const entry of discoverPageEntries(rootDir)) {
+    const key =
+      entry.routePath === '/'
+        ? 'main'
+        : entry.routePath.replace(/^\/|\/$/g, '').replace(/\//g, '-');
+    inputs[key] = entry.filePath;
   }
-
-  const topicsDir = path.resolve(rootDir, 'topics');
-  if (fs.existsSync(topicsDir)) {
-    for (const entry of fs.readdirSync(topicsDir, {withFileTypes: true})) {
-      if (!entry.isDirectory()) continue;
-      const file = path.resolve(topicsDir, entry.name, 'index.html');
-      if (fs.existsSync(file)) {
-        inputs[`topic-${entry.name}`] = file;
-      }
-    }
-  }
-
   return inputs;
 }
 
@@ -72,6 +45,28 @@ export default defineConfig(({command, mode}) => {
     plugins: [
       react(),
       tailwindcss(),
+      // Automatically regenerates public/sitemap.xml on every production build and
+      // serves an always-fresh /sitemap.xml in dev whenever pages are added or removed.
+      {
+        name: 'auto-generate-sitemap',
+        buildStart() {
+          if (command === 'build') {
+            writeSitemap({rootDir: __dirname});
+          }
+        },
+        configureServer(server) {
+          server.middlewares.use((req, res, next) => {
+            if (req.url === '/sitemap.xml') {
+              const {xml} = buildSitemapXml(__dirname);
+              res.statusCode = 200;
+              res.setHeader('Content-Type', 'application/xml; charset=utf-8');
+              res.end(xml);
+              return;
+            }
+            next();
+          });
+        },
+      },
       // Supports overriding the embedded Google tag (G-PDGCYSLZ31) via VITE_GA_MEASUREMENT_ID
       // without ever injecting duplicate gtag.js scripts.
       {

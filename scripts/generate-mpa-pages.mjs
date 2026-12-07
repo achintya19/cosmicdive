@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { writeSitemap } from './generate-sitemap.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -267,4 +268,7 @@ for (const topic of TOPICS) {
   );
 }
 
-console.log(`Generated ${9 + CATEGORIES.length + 1 + TOPICS.length} dedicated MPA HTML pages.`);
+const { count: sitemapCount } = writeSitemap({ rootDir });
+console.log(
+  `Generated ${9 + CATEGORIES.length + 1 + TOPICS.length} dedicated MPA HTML pages and updated public/sitemap.xml (${sitemapCount} URLs).`
+);
